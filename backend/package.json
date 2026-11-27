@@ -23,7 +23,12 @@
     "rebuild:groups": "node scripts/rebuild-job-groups.js",
     "verify:links": "node scripts/verify-apply-links.js",
     "set-admin": "node scripts/set-admin.js",
-    "test": "vitest run"
+    "test": "vitest run && node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.config.cjs",
+    "test:api": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.config.cjs",
+    "test:coverage": "vitest run --coverage && node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.config.cjs --coverage",
+    "metrics:counts": "node scripts/metrics.js counts",
+    "metrics:endpoints": "node scripts/metrics.js endpoints",
+    "metrics:latency": "node scripts/api-latency.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -44,11 +49,16 @@
     "passport-github2": "^0.1.12",
     "passport-google-oauth20": "^2.0.0",
     "pdf-parse": "^2.4.5",
-    "socket.io": "^4.8.3"
+    "socket.io": "^4.8.3",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
+    "@vitest/coverage-v8": "^2.1.9",
+    "jest": "^30.5.2",
     "mongodb-memory-server": "^10.1.4",
     "nodemon": "^3.1.14",
+    "supertest": "^7.3.2",
     "vitest": "^2.1.9"
   }
 }
